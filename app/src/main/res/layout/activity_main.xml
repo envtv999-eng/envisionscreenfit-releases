@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="64dp"
+        android:paddingTop="40dp"
+        android:paddingRight="64dp"
+        android:paddingBottom="40dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFF"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#2BA7FF"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/values"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#9A9A9A"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/fit" style="@style/TvButton" android:text="@string/btn_fit" />
+            <Button android:id="@+id/reset" style="@style/TvButton" android:text="@string/btn_reset" />
+            <Button android:id="@+id/adb_off" style="@style/TvButton" android:text="@string/btn_adb_off" />
+            <Button android:id="@+id/auto" style="@style/TvButton" android:text="@string/btn_auto" />
+            <Button android:id="@+id/dev_opts" style="@style/TvButton" android:text="@string/btn_dev" />
+            <Button android:id="@+id/root" style="@style/TvButton" android:text="@string/btn_root" />
+            <Button android:id="@+id/recheck" style="@style/TvButton" android:text="@string/btn_recheck" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/help"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:lineSpacingMultiplier="1.25"
+            android:textColor="#C8C8C8"
+            android:textIsSelectable="false"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signing: uses the shared Envision release key when these are set
+// (in ~/.gradle/gradle.properties or as -P flags), otherwise falls back to debug signing.
+//   ENVISION_KEYSTORE=C:/Users/<you>/Documents/Envision/envision-release.jks
+//   ENVISION_STORE_PASSWORD=...
+//   ENVISION_KEY_ALIAS=envision
+//   ENVISION_KEY_PASSWORD=...
+def ks = project.findProperty('ENVISION_KEYSTORE')
+
+android {
+    namespace 'com.envisiontv.screenfit'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.envisiontv.screenfit'
+        minSdk 21
+        // Kept at 28 on purpose: lets the app reach the system overscan call on Android 9/10.
+        targetSdk 28
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (ks != null) {
+            release {
+                storeFile file(ks)
+                storePassword project.findProperty('ENVISION_STORE_PASSWORD')
+                keyAlias project.findProperty('ENVISION_KEY_ALIAS') ?: 'envision'
+                keyPassword project.findProperty('ENVISION_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig ks != null ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+        disable 'ExpiredTargetSdkVersion', 'ProtectedPermissions', 'OldTargetApi'
+    }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#000000" android:pathData="M0,0h320v180h-320z" />
+    <!-- outer corner brackets -->
+    <path android:fillColor="#2BA7FF"
+        android:pathData="M60,30h40v8h-32v24h-8z M260,30v32h-8v-24h-32v-8z M60,150v-32h8v24h32v8z M260,150h-40v-8h32v-24h8z" />
+    <!-- picture being fitted -->
+    <path android:fillColor="#1C1C1C" android:pathData="M84,50h152v80h-152z" />
+    <path android:fillColor="#2BA7FF"
+        android:pathData="M160,58l10,12h-20z M160,122l10,-12h-20z" />
+    <path android:fillColor="#3A3A3A" android:pathData="M140,84h40v12h-40z" />
+</vector>

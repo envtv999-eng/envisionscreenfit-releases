@@ -1,0 +1,75 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build signed APK
+        shell: bash
+        env:
+          SIGNING_PASS: ${{ secrets.SIGNING_PASS }}
+        run: |
+          if [ -z "$SIGNING_PASS" ]; then
+            echo "SIGNING_PASS secret is missing (repo Settings > Secrets and variables > Actions)" | tee build.log
+            exit 1
+          fi
+          chmod +x gradlew
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          ./gradlew assembleRelease --no-daemon --stacktrace \
+            -PENVISION_KEYSTORE="$PWD/signing/screenfit.p12" \
+            -PENVISION_STORE_PASSWORD="$SIGNING_PASS" \
+            -PENVISION_KEY_ALIAS=screenfit \
+            -PENVISION_KEY_PASSWORD="$SIGNING_PASS" 2>&1 | tee build.log
+          APK=app/build/outputs/apk/release/app-release.apk
+          cp "$APK" EnvisionScreenFit.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs EnvisionScreenFit.apk 2>&1 | tee -a build.log
+          "$BT/aapt" dump badging EnvisionScreenFit.apk 2>/dev/null | head -3 | tee -a build.log
+          ls -l EnvisionScreenFit.apk | tee -a build.log
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -m1 "versionName" app/build.gradle | sed -E "s/.*'([^']+)'.*/\1/")
+          TAG="v$VER"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" EnvisionScreenFit.apk --clobber
+          else
+            gh release create "$TAG" EnvisionScreenFit.apk --title "Envision Screen Fit $VER" --notes-file CHANGELOG.md --latest
+          fi
+          echo "Released $TAG" | tee -a build.log
+
+      - name: Report status
+        if: always()
+        shell: bash
+        run: |
+          RESULT="${{ job.status }}"
+          mkdir -p /tmp/status && cd /tmp/status
+          git init -q && git checkout -q -b build-status
+          echo "result: $RESULT" > status.txt
+          echo "commit: ${{ github.sha }}" >> status.txt
+          echo "time: $(date -u)" >> status.txt
+          tail -n 150 "$GITHUB_WORKSPACE/build.log" > build-log.txt 2>/dev/null || echo "no log" > build-log.txt
+          git add . && git -c user.name=build-bot -c user.email=build@localhost commit -qm "build $RESULT"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build-status

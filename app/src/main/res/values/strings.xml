@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Envision Screen Fit</string>
+
+    <string name="btn_fit">Fit screen to TV</string>
+    <string name="btn_reset">Reset to full</string>
+    <string name="btn_recheck">Check again</string>
+    <string name="btn_root">Root setup</string>
+    <string name="btn_auto">Set up automatically</string>
+    <string name="btn_dev">Developer options</string>
+    <string name="btn_adb_off">Turn ADB off</string>
+
+    <string name="status_ready">Ready · Android %1$s</string>
+    <string name="status_setup">One-time setup: turn on ADB debugging first</string>
+    <string name="status_setup_ready">ADB debugging is on. Press Set up automatically.</string>
+    <string name="current_none">No trim yet · picture is full size</string>
+    <string name="status_unsupported">Android %1$s doesn\'t allow apps to resize the screen</string>
+    <string name="current_values">Current trim  ·  left %1$d  top %2$d  right %3$d  bottom %4$d px</string>
+
+    <string name="help_ready">Open <b>Fit screen to TV</b>. Press <b>▼</b> until all four blue corners are fully on screen, then <b>▲</b> until they just touch the edges. <b>◀ ▶</b> switches between all edges and a single edge for fine-tuning. <b>OK</b> saves, <b>BACK</b> cancels, <b>MENU</b> resets.\n\nYour fit is saved and kept on automatically: after reboots, when the TV wakes, when HDMI reconnects and when the resolution changes.\n\nTip: if your TV has a picture size setting like <b>Just Scan</b>, <b>Screen Fit</b>, <b>1:1</b> or <b>Overscan: Off</b>, turning that on first gives a sharper picture than trimming here.</string>
+
+    <string name="help_setup">Screen Fit needs a one-time permission to resize the screen. No PC needed:\n\n1. Press <b>Developer options</b> and turn on <b>ADB debugging</b> (on some boxes also <b>Network debugging</b> / <b>ADB over network</b>). If Developer options is hidden, press <b>Build</b> 7 times in About first.\n2. Come back and press <b>Set up automatically</b>.\n3. When the box asks <b>Allow debugging?</b>, tick <b>Always allow</b> and press <b>OK</b>.\n\nAfterwards you can turn ADB off again. Screen Fit keeps its permission.\n\nRooted box? Use <b>Root setup</b>. Prefer a PC? Run:\n<tt>adb connect %1$s</tt>\n<tt>adb shell pm grant %2$s android.permission.WRITE_SECURE_SETTINGS</tt></string>
+
+    <string name="help_unsupported">Android 11 and newer removed the system feature this app uses, so no app can shrink the picture on this box without the manufacturer\'s own setting.\n\nThings that do work:\n• On the box: Settings → Display → look for <b>Screen position</b>, <b>Screen zoom</b> or <b>Calibrate display</b>.\n• On the TV: set picture size to <b>Just Scan</b>, <b>Screen Fit</b>, <b>Full Pixel</b>, <b>1:1</b> or turn <b>Overscan</b> off. This is the best fix since nothing gets cut off at all.\n\nScreen Fit works on Android 4.3 to 10 boxes (including Fire OS 7).</string>
+
+    <string name="setup_ok">All set. Screen Fit can now resize the screen.</string>
+    <string name="adb_connecting">Connecting to this box\'s ADB…</string>
+    <string name="adb_prompt">Accept the Allow debugging prompt on screen (tick Always allow)</string>
+    <string name="adb_granting">Granting permission…</string>
+    <string name="adb_fail">Couldn\'t reach ADB on this box.</string>
+    <string name="adb_fail_status">Couldn\'t connect. Make sure ADB debugging (and Network debugging, if your box has it) is on, then try again.</string>
+    <string name="adb_off_done">ADB turned off. Screen Fit keeps working.</string>
+    <string name="adb_off_fail">Couldn\'t turn ADB off on this box.</string>
+    <string name="press_build">Press Build 7 times to unlock Developer options, then come back.</string>
+    <string name="keep_channel">Keep screen fit</string>
+    <string name="keep_text">Keeping your screen fit applied</string>
+    <string name="root_fail">Root access wasn\'t granted. Use the ADB steps instead.</string>
+    <string name="reset_done">Back to full screen</string>
+    <string name="saved">Screen fit saved</string>
+    <string name="apply_failed">Couldn\'t resize: %1$s</string>
+
+    <string name="cal_title">Line up the blue corners</string>
+    <string name="cal_hint1">▼ shrinks the picture until all four corners are visible</string>
+    <string name="cal_hint2">▲ grows it back until the corners just touch the edges</string>
+    <string name="cal_values">L %1$d · T %2$d · R %3$d · B %4$d px   (%5$d%% × %6$d%%)</string>
+    <string name="cal_keys">OK  save      BACK  cancel      MENU  reset</string>
+
+    <string-array name="edges">
+        <item>All edges</item>
+        <item>Top edge</item>
+        <item>Bottom edge</item>
+        <item>Left edge</item>
+        <item>Right edge</item>
+    </string-array>
+</resources>
